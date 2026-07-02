@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreenath Wealth Studio | Invest Smart. Grow Secure.</title>
+<style>
+  :root{
+    --blue-dark:#0a1a4a;
+    --blue-mid:#13224f;
+    --blue-accent:#1e3a8a;
+    --blue-text:#1e3f9e;
+    --green:#22c55e;
+    --green-dark:#16a34a;
+    --grey-bg:#eef1f8;
+    --grey-text:#5b6472;
+    --white:#ffffff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    color:#1a1a2e;
+    line-height:1.5;
+    background:var(--white);
+  }
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  .container{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,0.97);
+    border-bottom:1px solid #eee;
+  }
+  .nav-wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    max-width:1200px; margin:0 auto;
+    padding:16px 40px;
+  }
+  .logo{display:flex; align-items:center; gap:12px;}
+  .logo-icon{
+    width:44px; height:44px; border-radius:10px;
+    background:linear-gradient(135deg,#1e3f9e,#16a34a);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:700; font-size:18px;
+  }
+  .logo-text{line-height:1.1;}
+  .logo-text .name{
+    font-size:19px; font-weight:800; color:var(--blue-text);
+    letter-spacing:0.3px;
+  }
+  .logo-text .tag{
+    font-size:10.5px; letter-spacing:1.5px; color:#8891a3; font-weight:600;
+  }
+  nav ul{display:flex; gap:36px;}
+  nav a{
+    font-size:15px; font-weight:500; color:#2b2f3a;
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--blue-text);}
+  .nav-buttons{display:flex; gap:12px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 22px; border-radius:999px;
+    font-weight:600; font-size:14.5px; cursor:pointer;
+    border:none; transition:transform .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-whatsapp{background:var(--green); color:#fff;}
+  .btn-whatsapp:hover{box-shadow:0 6px 16px rgba(34,197,94,.35);}
+  .btn-demat{background:var(--blue-accent); color:#fff;}
+  .btn-demat:hover{box-shadow:0 6px 16px rgba(30,58,138,.35);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(circle at 80% 10%, #16265f 0%, var(--blue-dark) 55%, #060f2e 100%);
+    color:#fff;
+    padding:70px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(120deg, rgba(30,58,138,.35), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 1fr; gap:60px;
+    align-items:center;
+    max-width:1200px; margin:0 auto; padding:0 40px;
+    position:relative; z-index:2;
+  }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    padding:8px 18px; border-radius:999px;
+    font-size:13.5px; font-weight:600;
+    margin-bottom:28px;
+  }
+  .hero h1{
+    font-size:64px; font-weight:800; line-height:1.08;
+    letter-spacing:-1px;
+    margin-bottom:22px;
+  }
+  .hero h1 span{color:#e8ecff;}
+  .hero p.lede{
+    font-size:17px; color:#c7cee8; max-width:520px; margin-bottom:34px;
+  }
+  .hero-cta{display:flex; gap:16px;}
+  .btn-outline{
+    background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.6);
+    padding:14px 26px; border-radius:999px; font-weight:600; font-size:15px;
+    display:inline-flex; align-items:center; gap:10px;
+  }
+  .btn-outline:hover{background:rgba(255,255,255,.08);}
+  .btn-solid-green{
+    background:var(--green); color:#fff; padding:14px 28px; border-radius:999px;
+    font-weight:600; font-size:15px; display:inline-flex; align-items:center; gap:10px;
+  }
+  .btn-solid-green:hover{box-shadow:0 8px 22px rgba(34,197,94,.4);}
+
+  /* market card */
+  .market-card{
+    background:rgba(15,25,60,0.65);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:20px;
+    padding:28px 28px 22px;
+    backdrop-filter:blur(6px);
+  }
+  .market-top{
+    display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px;
+  }
+  .market-top .label{font-size:12.5px; letter-spacing:1px; color:#9aa5c9; font-weight:600;}
+  .market-top .value{font-size:32px; font-weight:800; margin-top:6px;}
+  .pill-up{
+    background:rgba(34,197,94,.18); color:#4ade80;
+    padding:6px 14px; border-radius:999px; font-size:13px; font-weight:700;
+  }
+  .bars{
+    display:flex; align-items:flex-end; gap:10px; height:130px; margin-bottom:20px;
+  }
+  .bars span{
+    flex:1; background:linear-gradient(180deg,#34d399,#16a34a);
+    border-radius:5px 5px 0 0;
+  }
+  .market-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  .market-stats div{
+    background:rgba(255,255,255,0.05);
+    border-radius:12px; padding:14px 10px; text-align:center;
+  }
+  .market-stats .m-label{font-size:11px; color:#9aa5c9; letter-spacing:.6px; margin-bottom:6px;}
+  .market-stats .m-value{font-size:16px; font-weight:700;}
+
+  /* ---------- STATS BAR ---------- */
+  .stats-bar{
+    background:var(--grey-bg);
+    padding:50px 0;
+  }
+  .stats-grid{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    text-align:center;
+  }
+  .stats-grid .num{
+    font-size:44px; font-weight:800; color:var(--blue-text);
+  }
+  .stats-grid .lbl{
+    margin-top:8px; font-size:13.5px; letter-spacing:1.5px; font-weight:700; color:#5b6472;
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:90px 0;}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 56px;}
+  .eyebrow{
+    color:var(--blue-text); font-weight:700; font-size:13.5px;
+    letter-spacing:1.5px; margin-bottom:14px; display:block;
+  }
+  .section-head h2{
+    font-size:40px; font-weight:800; line-height:1.2; margin-bottom:14px; color:#12172b;
+  }
+  .section-head p{color:var(--grey-text); font-size:16px;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:26px;
+  }
+  .service-card{
+    border:1px solid #e7e9f0; border-radius:var(--radius);
+    padding:32px 26px; transition:box-shadow .2s, transform .2s;
+  }
+  .service-card:hover{box-shadow:0 12px 30px rgba(20,30,80,.08); transform:translateY(-3px);}
+  .service-icon{
+    width:54px; height:54px; border-radius:14px;
+    background:#eef1ff; color:var(--blue-text);
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px; margin-bottom:22px;
+  }
+  .service-card h3{font-size:19px; font-weight:700; margin-bottom:10px;}
+  .service-card p{color:var(--grey-text); font-size:14.5px; margin-bottom:18px;}
+  .learn-more{color:var(--blue-text); font-weight:600; font-size:14.5px;}
+
+  /* ---------- WHY CHOOSE US ---------- */
+  .why{background:var(--white);}
+  .why-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:26px;
+  }
+  .why-card{
+    border:1px solid #e7e9f0; border-radius:var(--radius);
+    padding:30px 26px;
+  }
+  .why-icon{
+    width:52px; height:52px; border-radius:50%;
+    background:var(--blue-accent); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; margin-bottom:20px;
+  }
+  .why-card h3{font-size:18px; font-weight:700; margin-bottom:8px;}
+  .why-card p{color:var(--grey-text); font-size:14.5px;}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{background:var(--grey-bg);}
+  .steps-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative;
+  }
+  .step-card{
+    background:#fff; border-radius:var(--radius);
+    padding:34px 26px; margin:0 12px; position:relative;
+  }
+  .step-num{
+    font-size:46px; font-weight:800; color:#dfe4f5; margin-bottom:18px;
+  }
+  .step-arrow{
+    position:absolute; top:50%; right:-24px; transform:translateY(-50%);
+    color:#c7cee8; font-size:22px; z-index:2;
+  }
+  .step-card h3{font-size:18px; font-weight:700; margin-bottom:8px;}
+  .step-card p{color:var(--grey-text); font-size:14px;}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:900px; margin:0 auto;}
+  .faq-item{
+    background:var(--grey-bg); border-radius:14px;
+    padding:24px 28px; margin-bottom:16px; cursor:pointer;
+  }
+  .faq-q{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:17px; font-weight:700; color:#12172b;
+  }
+  .faq-icon{font-size:18px; color:#5b6472; transition:transform .2s;}
+  .faq-item.open .faq-icon{transform:rotate(180deg);}
+  .faq-a{
+    max-height:0; overflow:hidden; color:var(--grey-text); font-size:15px;
+    transition:max-height .25s ease, margin-top .25s ease;
+  }
+  .faq-item.open .faq-a{max-height:200px; margin-top:14px;}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:linear-gradient(120deg,var(--blue-dark),#0d2668);
+    border-radius:24px; text-align:center; color:#fff;
+    padding:70px 40px; margin:0 40px;
+    max-width:1200px; margin-left:auto; margin-right:auto;
+  }
+  .cta h2{font-size:38px; font-weight:800; margin-bottom:16px; line-height:1.25;}
+  .cta p{color:#c7cee8; font-size:16px; margin-bottom:32px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--blue-dark); color:#dfe3f5; padding:60px 0 30px;}
+  .footer-grid{
+    display:grid; grid-template-columns:1.4fr 1fr 1.3fr 1fr; gap:40px;
+  }
+  .footer-logo{display:flex; align-items:center; gap:12px; margin-bottom:16px;}
+  .footer-logo .logo-icon{background:#fff; color:var(--blue-dark);}
+  .footer-logo .name{color:#fff; font-size:18px; font-weight:800;}
+  .footer-logo .tag{color:#9aa5c9; font-size:10px; letter-spacing:1.5px;}
+  footer p{color:#9aa5c9; font-size:14px; line-height:1.7;}
+  footer h4{
+    color:#fff; font-size:13px; letter-spacing:1.2px; font-weight:700; margin-bottom:18px;
+  }
+  footer ul li{margin-bottom:12px;}
+  footer ul li a{color:#c7cee8; font-size:14.5px;}
+  footer ul li a:hover{color:#fff;}
+  .contact-item{display:flex; gap:10px; margin-bottom:14px; font-size:14.5px; color:#c7cee8;}
+  .contact-item span.ic{flex-shrink:0;}
+
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:44px;}
+    .services-grid, .why-grid, .steps-grid, .stats-grid, .footer-grid{grid-template-columns:1fr 1fr;}
+    nav{display:none;}
+  }
+  @media(max-width:600px){
+    .services-grid, .why-grid, .steps-grid, .stats-grid, .footer-grid{grid-template-columns:1fr;}
+    .container{padding:0 20px;}
+    .hero h1{font-size:34px;}
+    .cta{margin:0 20px; padding:50px 24px;}
+    .cta h2{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">
+      <div class="logo-icon">S</div>
+      <div class="logo-text">
+        <div class="name">SHREENATH SOLUTIONS</div>
+        <div class="tag">FOR PERFECT SOLUTIONS</div>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav-buttons">
+      <a class="btn btn-whatsapp" href="https://wa.me/917300392137" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-demat" href="https://digiavatar-kyc.anandrathi.com/SIGNUP?RMCODE=607085&REFID=XGC8XWA12DN044YWD9HJKTFNRC&TS=FRDEFAULT&DS=F2_N" target="_blank" rel="noopener">Open Demat</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <span class="badge">✦ 20+ Years of Trusted Expertise</span>
+      <h1>Invest Smart.<br>Grow Secure.</h1>
+      <p class="lede">SHREENATH SOLUTIONS provides trusted financial services backed by 20+ years of experience — Demat, equity, commodity, mutual funds, SIP, IPO and financial planning.</p>
+      <div class="hero-cta">
+        <a class="btn-solid-green" href="https://wa.me/917300392137" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+        <a class="btn-outline" href="https://digiavatar-kyc.anandrathi.com/SIGNUP?RMCODE=607085&REFID=XGC8XWA12DN044YWD9HJKTFNRC&TS=FRDEFAULT&DS=F2_N" target="_blank" rel="noopener">Open Demat Account →</a>
+      </div>
+    </div>
+    <div class="market-card">
+      <div class="market-top">
+        <div>
+          <div class="label">NIFTY 50</div>
+          <div class="value">24,850.75</div>
+        </div>
+        <div class="pill-up">+1.42%</div>
+      </div>
+      <div class="bars">
+        <span style="height:55%"></span>
+        <span style="height:80%"></span>
+        <span style="height:62%"></span>
+        <span style="height:85%"></span>
+        <span style="height:70%"></span>
+        <span style="height:92%"></span>
+        <span style="height:75%"></span>
+        <span style="height:95%"></span>
+      </div>
+      <div class="market-stats">
+        <div>
+          <div class="m-label">SENSEX</div>
+          <div class="m-value">81,240</div>
+        </div>
+        <div>
+          <div class="m-label">BANK NIFTY</div>
+          <div class="m-value">52,180</div>
+        </div>
+        <div>
+          <div class="m-label">GOLD</div>
+          <div class="m-value">₹74,300</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-bar">
+  <div class="container stats-grid">
+    <div>
+      <div class="num">20+</div>
+      <div class="lbl">YEARS EXPERIENCE</div>
+    </div>
+    <div>
+      <div class="num">8+</div>
+      <div class="lbl">FINANCIAL SERVICES</div>
+    </div>
+    <div>
+      <div class="num">100%</div>
+      <div class="lbl">CUSTOMER SUPPORT</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">OUR SERVICES</span>
+      <h2>Everything you need to invest with confidence</h2>
+      <p>A complete suite of financial services under one trusted roof.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">💼</div>
+        <h3>Demat Account Opening</h3>
+        <p>Quick, paperless account opening with expert guidance every step of the way.</p>
+        <a class="learn-more" href="#">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📈</div>
+        <h3>Equity Trading</h3>
+        <p>Trade equities with insights, research and reliable execution support.</p>
+        <a class="learn-more" href="#">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Stock Market Trading</h3>
+        <p>Navigate markets confidently with strategies backed by 20+ years of experience.</p>
+        <a class="learn-more" href="#">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔗</div>
+        <h3>Commodity Trading</h3>
+        <p>Diversify with gold, silver, energy and agri commodities on major exchanges.</p>
+        <a class="learn-more" href="#">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🥧</div>
+        <h3>Mutual Funds</h3>
+        <p>Handpicked mutual funds aligned to your goals, risk profile and horizon.</p>
+        <a class="learn-more" href="#">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔄</div>
+        <h3>SIP Investment</h3>
+        <p>Build wealth systematically with disciplined SIP plans and reviews.</p>
+        <a class="learn-more" href="#">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚀</div>
+        <h3>IPO Investment</h3>
+        <p>Get access to the latest IPOs with quick application and allotment support.</p>
+        <a class="learn-more" href="#">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>Financial Planning</h3>
+        <p>Personalized planning for goals, retirement, taxation and wealth creation.</p>
+        <a class="learn-more" href="#">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section why" id="about">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">WHY CHOOSE US</span>
+      <h2>Two decades of trust, thousands of goals achieved</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🏅</div>
+        <h3>20+ Years Experience</h3>
+        <p>Two decades guiding investors through every market cycle.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🛡️</div>
+        <h3>Trusted Financial Guidance</h3>
+        <p>Advice you can rely on, rooted in transparency and integrity.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⏱️</div>
+        <h3>Quick Account Opening</h3>
+        <p>Get started in minutes with our streamlined onboarding.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">👥</div>
+        <h3>Expert Assistance</h3>
+        <p>Dedicated specialists for every product and query.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🎯</div>
+        <h3>Personalized Planning</h3>
+        <p>Custom strategies matched to your goals and lifestyle.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💬</div>
+        <h3>WhatsApp Support</h3>
+        <p>Fast, friendly help — right where you already chat.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔒</div>
+        <h3>Secure Process</h3>
+        <p>Bank-grade security across the entire investment journey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section steps">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">HOW IT WORKS</span>
+      <h2>Start investing in 4 simple steps</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Chat on WhatsApp</h3>
+        <p>Say hi — no forms, no calls.</p>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Share Details</h3>
+        <p>Quick KYC and basic info.</p>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Open Demat Account</h3>
+        <p>Activated fast, hassle-free.</p>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <h3>Start Investing</h3>
+        <p>Grow with expert support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:40px; text-align:left; max-width:100%;">
+      <h2 style="font-size:44px;">Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q">How can I open a Demat Account? <span class="faq-icon">⌄</span></div>
+        <div class="faq-a">Simply chat with us on WhatsApp. We'll guide you through a fully paperless process — usually completed within a day.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What documents are required? <span class="faq-icon">⌄</span></div>
+        <div class="faq-a">You'll typically need PAN card, Aadhaar card, a cancelled cheque or bank statement, and a passport-sized photo.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I invest in Mutual Funds? <span class="faq-icon">⌄</span></div>
+        <div class="faq-a">Yes, we offer a curated range of mutual funds across risk profiles, along with SIP and lump-sum options.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How can I start SIP? <span class="faq-icon">⌄</span></div>
+        <div class="faq-a">Message us on WhatsApp with your investment goal and amount, and we'll set up your SIP within a day.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How can I apply for IPO? <span class="faq-icon">⌄</span></div>
+        <div class="faq-a">Once your Demat account is active, we'll notify you of upcoming IPOs and help you apply directly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="cta">
+    <h2>Ready to Start Your Investment Journey?</h2>
+    <p>Talk to our experts on WhatsApp — no forms, no calls. Just answers.</p>
+    <a class="btn-solid-green" href="https://wa.me/917300392137" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-icon">S</div>
+          <div>
+            <div class="name">SHREENATH SOLUTIONS</div>
+            <div class="tag">FOR PERFECT SOLUTIONS</div>
+          </div>
+        </div>
+        <p>Trusted financial services backed by 20+ years of experience. Invest smart. Grow secure.</p>
+      </div>
+      <div>
+        <h4>QUICK LINKS</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>CONTACT</h4>
+        <div class="contact-item"><span class="ic">📍</span> 413, IInd Floor, Babu Ji Plaza, Inside Kotegate, Bikaner, Rajasthan, India</div>
+        <div class="contact-item"><span class="ic">✉️</span> shreenathsolution24@gmail.com</div>
+        <div class="contact-item"><span class="ic">💬</span> WhatsApp: 7300392137</div>
+      </div>
+      <div>
+        <h4>GET IN TOUCH</h4>
+        <a class="btn btn-whatsapp" href="https://wa.me/917300392137" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
